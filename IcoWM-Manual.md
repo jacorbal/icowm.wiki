@@ -4,9 +4,9 @@ What IcoWM is, how to start it, every command-line option it accepts,
 and restricted-memory mode's run-time behavior.  For the JSON
 configuration files themselves, namely what each one controls, every
 field each accepts, its type, and its default, see
-[`config.md`](config.md) instead.  For `icowm-msg`, the command-line
+[[IcoWM Configuration Reference]] instead.  For `icowm-msg`, the command-line
 client for the IPC control socket §5 below documents, see
-[`icowm-msg.md`](icowm-msg.md) instead.
+[[IcoWM IPC Control Socket Manual]] instead.
 
 ---
 
@@ -53,13 +53,13 @@ of classic window managers such as TWM, rather than as an entry in
 a taskbar.
 
 Configuration lives in a set of JSON files, described in full in
-`config.md`; none of them is required, and IcoWM falls back to
-a built-in default for any file that is absent.
+[[IcoWM Configuration Manual]]; none of them is required, and IcoWM falls
+back to a built-in default for any file that is absent.
 
 IcoWM also exposes a local IPC control socket, so an external script can
 query its state or drive it directly, without going through X11 client
-messages; see §5 below, and `icowm-msg.md` for its small command-line
-client, built alongside IcoWM itself for exactly that.
+messages; see §5 below, and [[IcoWM IPC Control Socket Manual]] for its
+small command-line client, built alongside IcoWM itself for exactly that.
 
 ## 2. Starting IcoWM
 
@@ -72,7 +72,8 @@ exec icowm
 
 With no arguments, IcoWM connects to the display named by the `DISPLAY`
 environment variable, reads its configuration from the directory
-described in `config.md` §1, and runs an ordinary, unrestricted session.
+described in [[IcoWM Configuration Manual]] §1, and runs an ordinary,
+unrestricted session.
 
 ### 2.1. Exiting IcoWM
 
@@ -84,21 +85,21 @@ and the root menu's "Quit" entry) asks every currently open application
 to close itself first, the same request closing one window individually
 already sends, so an application with unsaved changes gets the same
 chance to warn about it that it already gets any other time.  IcoWM
-waits for all of them (see `config.md` §2.6's
+waits for all of them (see [[IcoWM Configuration Manual]] §2.6's
 `shutdown.timeout-seconds`) before actually exiting.
 
 The emergency exit shortcut, `Ctrl+Mod1+Backspace` (off by default, see
-`config.md` §2.6's `shutdown.enable-emergency-shortcut`), does none of
-that.  It runs with no dialog, no confirmation, and no wait of any kind:
-the moment it is pressed, IcoWM terminates immediately, skipping even
-the exit session hooks (`config.md` §8) the normal quit action always
-runs.  This is deliberate, not an oversight: this shortcut exists for
-situations where IcoWM itself might be unresponsive or in some broken
-state, so it is kept to the smallest, most direct action possible.
-A confirmation dialog, or any other step that waits on IcoWM's event
-loop or rendering to keep working, would only be as reliable as whatever
-it is that might be the very reason someone reaches for this shortcut in
-the first place.
+[[IcoWM Configuration Manual]] §2.6's `shutdown.enable-emergency-shortcut`),
+does none of that.  It runs with no dialog, no confirmation, and no wait of
+any kind: the moment it is pressed, IcoWM terminates immediately, skipping
+even the exit session hooks ([[IcoWM Configuration Manual]] §8) the normal
+quit action always runs.  This is deliberate, not an oversight: this
+shortcut exists for situations where IcoWM itself might be unresponsive
+or in some broken state, so it is kept to the smallest, most direct
+action possible.  A confirmation dialog, or any other step that waits on
+IcoWM's event loop or rendering to keep working, would only be as reliable
+as whatever it is that might be the very reason someone reaches for this
+shortcut in the first place.
 
 ### 2.2. Exit status
 
@@ -131,7 +132,7 @@ Status `4` is not used.
 | Option            | Description |
 |-------------------|-------------|
 | `-d <display>`    | Set the X server display to connect to (e.g., `:0`).  If not given, the `DISPLAY` environment variable is used. |
-| `-c <config_dir>` | Set the configuration directory, overriding the lookup order described in `config.md` §1. |
+| `-c <config_dir>` | Set the configuration directory, overriding the lookup order described in [[IcoWM Configuration Manual]] §1. |
 | `-C`              | Check every configuration file under `<config_dir>` for JSON syntax errors, print the result, and exit without starting a session. |
 | `-M <mib>`        | Enable restricted-memory mode, with `<mib>` as the ceiling in mebibytes; see §4.  Must be at least 14. |
 | `-s`              | Disable the IPC control socket entirely for this run: the socket is never set up at all, rather than being attempted and possibly failing.  See §5 for what the socket does. |
@@ -166,9 +167,9 @@ regardless of anything else this mode does.
 
 This mode always runs with a single screen and a single desktop on it,
 with no way to configure more of either: `memguard.json` (see
-`config.md` §10) has no field for a screen or desktop count at all.  If
-the system actually has more than one X screen, only the first is
-managed; the rest are left alone entirely.
+[[IcoWM Configuration Manual]] §10) has no field for a screen or desktop
+count at all.  If the system actually has more than one X screen, only
+the first is managed; the rest are left alone entirely.
 
 Beyond that, several things are always turned off, regardless of what
 `memguard.json` or the active theme say:
@@ -193,12 +194,12 @@ Beyond that, several things are always turned off, regardless of what
   application icon.
 
 Everything else about how IcoWM looks and behaves comes from
-`memguard.json` (see `config.md` §10 for exactly which fields it
-accepts) the same way `config.json` does for an ordinary session, which
-is not read at all while `-M <mib>` is in effect.  `bindings.json`,
-`a11y.json`, and a theme file under `themes/` are read exactly as in an
-ordinary session: restricted-memory mode is never a reason to also give
-up basic accessibility accommodations.
+`memguard.json` (see [[IcoWM Configuration Manual]] §10 for exactly which
+fields it accepts) the same way [[IcoWM Configuration Manual]] does for an
+ordinary session, which is not read at all while `-M <mib>` is in effect.
+`bindings.json`, `a11y.json`, and a theme file under `themes/` are read
+exactly as in an ordinary session: restricted-memory mode is never a reason
+to also give up basic accessibility accommodations.
 
 With a single desktop, the window-list menu and the "send window to..."
 option skip straight to that desktop's windows instead of first asking
@@ -507,21 +508,21 @@ broken rather than merely deferred.
 | `send_client_to_desktop` | `client_id`, `target_desktop_id` (on the client's current stage)                               | Moves the client to another desktop on the same stage |
 | `iconify_all`            | `desktop_id` (optional; the resolved stage's current desktop otherwise), `stage_id` (optional) | Iconifies every client on that desktop at once |
 | `deiconify_all`          | Same arguments as `iconify_all`                                                                | Restores every iconified client on that desktop at once |
-| `rearrange_desktop`      | `desktop_id` (optional; the resolved stage's current desktop otherwise), `stage_id` (optional) | Re-applies the configured placement policy to every client on that desktop; see `config.md`'s `windows.placement-policy` for which policy that is |
-| `toggle_scratchpad`      | `desktop_id` (optional; the resolved stage's current desktop otherwise), `stage_id` (optional) | Launches the scratchpad (see `config.md`'s `scratchpad`), or shows/hides it on that desktop if it is already running |
+| `rearrange_desktop`      | `desktop_id` (optional; the resolved stage's current desktop otherwise), `stage_id` (optional) | Re-applies the configured placement policy to every client on that desktop; see [[IcoWM Configuration Manual]]'s `windows.placement-policy` for which policy that is |
+| `toggle_scratchpad`      | `desktop_id` (optional; the resolved stage's current desktop otherwise), `stage_id` (optional) | Launches the scratchpad (see [[IcoWM Configuration Manual]]'s `scratchpad`), or shows/hides it on that desktop if it is already running |
 
 #### 5.3.5. Stage actions
 
 | Command                     | Arguments                                      | What it does |
 |-----------------------------|------------------------------------------------|--------------|
 | `goto_desktop`              | `desktop_id` (required), `stage_id` (optional) | Switches the resolved stage to that desktop |
-| `goto_desktop_north`        | `stage_id` (optional)                          | Switches the resolved stage to the desktop north of its current one; wraps if `desktops.wrap-at-bounds` allows it (`config.md`, §2.10), otherwise a no-op at the edge, including when no `topology.screens.desktops[].layout` with more than one row is configured at all |
+| `goto_desktop_north`        | `stage_id` (optional)                          | Switches the resolved stage to the desktop north of its current one; wraps if `desktops.wrap-at-bounds` allows it ([[IcoWM Configuration Manual]], §2.10), otherwise a no-op at the edge, including when no `topology.screens.desktops[].layout` with more than one row is configured at all |
 | `goto_desktop_south`        | `stage_id` (optional)                          | The same, toward the desktop south of the current one |
 | `goto_desktop_east`         | `stage_id` (optional)                          | The same, toward the desktop east of the current one |
 | `goto_desktop_west`         | `stage_id` (optional)                          | The same, toward the desktop west of the current one |
-| `add_desktop`               | `stage_id` (optional)                          | Adds a new desktop after the resolved stage's last one, growing its configured grid layout by one row or column first if there is not already a gap cell for it to land on (see `config.md`'s `topology.screens.desktops[].layout`).  Refused, with an error, once the maximum of 16 desktops is already reached, or under restricted-memory mode (`-M`), which is always locked to a single desktop |
+| `add_desktop`               | `stage_id` (optional)                          | Adds a new desktop after the resolved stage's last one, growing its configured grid layout by one row or column first if there is not already a gap cell for it to land on (see [[IcoWM Configuration Manual]]'s `topology.screens.desktops[].layout`).  Refused, with an error, once the maximum of 16 desktops is already reached, or under restricted-memory mode (`-M`), which is always locked to a single desktop |
 | `remove_desktop`            | `stage_id` (optional)                          | Removes the resolved stage's last desktop, moving any client still on it to the one before it, and switching the stage's current view there too if it was the one being removed.  Shrinks the grid layout back down by one row or column if that was its last member.  Refused, with an error, while only one desktop remains |
-| `toggle_strutless_maximize` | `stage_id` (optional)                          | Toggles whether panel and tray struts are set aside when computing every desktop's own work area on the resolved stage.  With it on, a maximized window fills the whole screen underneath wherever a panel would otherwise have reserved space.  Every work area is recomputed at once, and every already-maximized window re-applied to it.  Also reachable through the `windows.toggle-strutless-maximization` keybinding (`config.md`, §2.11) and the root menu |
+| `toggle_strutless_maximize` | `stage_id` (optional)                          | Toggles whether panel and tray struts are set aside when computing every desktop's own work area on the resolved stage.  With it on, a maximized window fills the whole screen underneath wherever a panel would otherwise have reserved space.  Every work area is recomputed at once, and every already-maximized window re-applied to it.  Also reachable through the `windows.toggle-strutless-maximization` keybinding ([[IcoWM Configuration Manual]], §2.11) and the root menu |
 
 #### 5.3.6. Whole window manager
 
@@ -546,9 +547,9 @@ $ icowm-msg goto_desktop desktop_id=1
 
 Everything specific to `icowm-msg` itself, its usage, how a `key=value`
 argument becomes a request field, its exit status, and its options, is
-documented in full in [`icowm-msg.md`](icowm-msg.md), not repeated here;
-the commands it sends and their arguments remain the ones §5.3 above
-documents.
+documented in full in [[IcoWM IPC Control Socket Manual]], not repeated
+here; the commands it sends and their arguments remain the ones §5.3
+above documents.
 
 ### 5.5. Talking to the socket directly
 
@@ -586,7 +587,7 @@ $ echo '{"cmd": "subscribe", "events": ["client_mapped"]}' | socat - UNIX-CONNEC
 (`socat` above exits once the connection closes or is interrupted; in
 practice a real subscriber keeps the connection open and keeps reading
 for as long as it wants more events, the same way `icowm-msg -w` does;
-see `icowm-msg.md` §9 for that.)
+see [[IcoWM IPC Control Socket Manual]] §9 for that.)
 
 `subscribe` takes one argument, a non-empty array `"events"` of
 recognized event names; an unrecognized name anywhere in the array
