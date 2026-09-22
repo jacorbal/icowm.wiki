@@ -4,7 +4,7 @@ What `icowm-msg` is, how to invoke it, how it turns its command-line
 arguments into a request, and what its exit status means.  For the
 socket it talks to (where it lives, the wire protocol itself, and the
 full list of every command with its arguments), see
-[`icowm.md`](icowm.md) §5 instead.
+[[IcoWM Manual]] §5 instead.
 
 This file only covers what is specific to `icowm-msg` itself, not the
 protocol underneath it, which is part of IcoWM proper and documented
@@ -32,7 +32,7 @@ there.
 ## 1. What `icowm-msg` is
 
 `icowm-msg` is a small, standalone command-line client for IcoWM's IPC
-control socket (`icowm.md` §5).  It builds one JSON request line out of
+control socket ([[IcoWM Manual]] §5).  It builds one JSON request line out of
 its command-line arguments, sends it to a running IcoWM's control
 socket, and prints back whatever IcoWM answers with.
 
@@ -55,7 +55,7 @@ icowm-msg -h
 icowm-msg -v
 ```
 
-`<command>` is any of the command names `icowm.md` §5.3 documents
+`<command>` is any of the command names [[IcoWM Manual]] §5.3 documents
 (`get_version`, `goto_desktop`, `move_client`, and so on).  Each
 `<key>=<value>` becomes one field of the request object alongside
 `"cmd"`, naming that command's argument.  Which keys a given command
@@ -86,8 +86,8 @@ This means a numeric ID never needs quoting on the command line
 (`client_id=23068673`, not `client_id="23068673"`), and a value that
 happens to look like a number but is meant as text (a client's new name
 that is only digits, say) is sent as a number instead; none of the
-commands `icowm.md` §5.3 documents currently have a string argument this
-could affect, but it is worth knowing about if a future one ever does.
+commands [[IcoWM Manual]] §5.3 documents currently have a string argument
+this could affect, but it is worth knowing about if a future one ever does.
 The `0x` form is only ever a convenience for values more naturally read
 that way (a window ID copied from `list_clients`, a packed `RRGGBB`
 color): it reaches IcoWM exactly as its decimal equivalent would, since
@@ -197,7 +197,7 @@ There is nothing listening at the resolved socket path yet.  This means
 one of:
 
 - IcoWM is not currently running.
-- IcoWM was started with `-s` (`icowm.md` §3.1), which disables the
+- IcoWM was started with `-s` ([[IcoWM Manual]] §3.1), which disables the
   socket entirely for that run, on purpose.
 - IcoWM is running, but its IPC socket failed to come up (see its log:
   `ipc_init` logs a warning and continues without the socket rather than
@@ -209,8 +209,8 @@ one of:
   the session IcoWM itself started under (a remote shell, a different
   user, or a terminal from before `$XDG_RUNTIME_DIR` was changed, for
   instance).  `icowm-msg` resolves the socket path the same way IcoWM
-  itself does (`icowm.md` §5.1): under `$XDG_RUNTIME_DIR/icowm/`, or
-  `/tmp/icowm-<uid>/` when that variable is unset, the fallback having
+  itself does ([[IcoWM Manual]] §5.1): under `$XDG_RUNTIME_DIR/icowm/`,
+  or `/tmp/icowm-<uid>/` when that variable is unset, the fallback having
   no `icowm/` of its own because the directory is already named after
   the program.  The two need to agree on that variable to find the same
   socket.
@@ -234,7 +234,7 @@ past the command name must be `key=value`; see §3.
 Every command IcoWM currently understands, with its arguments (an
 argument in `[brackets]` is optional) and a one-line summary.  This is
 a compact index only; the full explanation of each, including what every
-response field means, is in [`icowm.md`](icowm.md) §5.3.
+response field means, is in [[IcoWM Manual]] §5.3.
 
 | Command                        | Arguments                                | Description |
 |--------------------------------|------------------------------------------|-------------|
