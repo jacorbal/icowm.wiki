@@ -4,10 +4,6 @@ for inactive windows, placing a significant emphasis on the utilization
 of iconification (iconization) in a manner reminiscent of traditional
 TWM aesthetics, but with a modern touch.
 
-  - Current version: 1.0.1 ("*'ovelya*")
-
-IcoWM aspires to blend a lightweight design *ethos* with usability.
-
 Full documentation resides in [[IcoWM Manual]], covering
 what IcoWM is, how it is started, every command-line option it accepts,
 and the IPC control socket in full; in
