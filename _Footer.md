@@ -1,0 +1,1 @@
+IcoWM 1.0.1 (Licensed under [ISC license](https://www.isc.org/licenses/))
